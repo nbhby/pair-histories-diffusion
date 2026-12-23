@@ -17,7 +17,6 @@ classification:
   - math.PR
   msc2020:
   - 60J27
-  - 60J75
 sources:
 - title: Matching pair histories does not determine diffusion
   type: original-proof
