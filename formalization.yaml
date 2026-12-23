@@ -1,0 +1,198 @@
+# Author-confirmed metadata. No registry or journal acceptance is claimed.
+version: v0.4
+project:
+  name: Matching pair histories does not determine diffusion
+  description: Two mixtures on five switches have identical probability products for every finite
+    sequence of marks on any fixed pair. Interior mixture weights e and 1−e give the same support
+    and rate histogram. For a particle wired to the parity of four switches the Poisson average
+    of a displacement recursion yields diffusion coefficients of different orders as e decreases
+    to zero.
+  authors:
+  - Bo Zhou
+  responsible_maintainers:
+  - Bo Zhou
+  license: Apache-2.0
+classification:
+  arxiv:
+  - math.PR
+  msc2020:
+  - 60J27
+  - 60J75
+sources:
+- title: Matching pair histories does not determine diffusion
+  type: original-proof
+  relationship: other
+  id: sha256:f0a38366be3ec0b5e5f2d6a9fcbb6b5f5336891b606e2ba204ca824e7a50c9b2
+  location: 23 December 2026, accompanying pdfLaTeX source main.tex
+  note: The manuscript and this standalone proof were developed together and remain unpublished.
+    The planned public formalization would be the first presentation of this specific result,
+    rather than a priority claim for its classical background.
+- title: 'Intricacies of Dependence between Components of Multivariate Markov Chains: Weak Markov
+    Consistency and Markov Copulae'
+  authors:
+  - Bielecki, Tomasz R.
+  - Jakubowski, Jacek
+  - Niewęgłowski, Mariusz
+  id: https://arxiv.org/abs/1105.2679
+  relationship: background
+  type: paper
+- title: 'Homogenization of a Random Walk on a Graph in $\mathbb R^d$: An Approach to Predict Macroscale
+    Diffusivity in Media with Finescale Obstructions and Interactions'
+  authors:
+  - Preston Donovan
+  - Muruhan Rathinam
+  id: https://doi.org/10.1137/18M1213981
+  relationship: background
+  type: paper
+- title: Arithmetic tensor geometry
+  id: https://github.com/openai/math/blob/main/preprints/Arithmetic-tensor-geometry-December-11-2026/README.md
+  relationship: background
+  type: paper
+  note: Inspiration for arithmetic constraints and operational resources; not a premise of the formal theorem.
+related_formalizations:
+- id: sha256:a8bc1d7106615d858f810e636510ee15d65794b2e24cd18f91984c5d3f7f7891
+  relationship: builds-on
+  note: Prior internal proof development, including the earlier source modules. This package extracts
+    the relevant proofs into Solution.lean.
+status:
+  scope: Comparison is pair by pair for switches only. The probability model uses 0≤e≤1, common
+    support uses 0<e<1, and the separated experiment uses 0<e<1/2. The second moment starts from
+    zero displacement and either initial direction. Lean checks the algebraic Poisson sum and limits
+    for positive rates. The continuous-time coupling, bounded first moment, reversibility and interpretation
+    as a centered variance remain in the manuscript.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - Classical.choice
+  - Quot.sound
+  - propext
+  main_results:
+  - declaration: ATGR15.normalization
+    file: Solution.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    comparator_config: comparator.json
+  - declaration: ATGR15.noEmpty
+    file: Solution.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    comparator_config: comparator.json
+  - declaration: Rack.pair_records
+    file: Solution.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    comparator_config: comparator.json
+  - declaration: Rack.matched_histogram
+    file: Solution.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    comparator_config: comparator.json
+  - declaration: Rack.same_support
+    file: Solution.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    comparator_config: comparator.json
+  - declaration: Rack.gear_update
+    file: Solution.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    comparator_config: comparator.json
+  - declaration: Rack.actual
+    file: Solution.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    comparator_config: comparator.json
+  - declaration: Rack.separation
+    file: Solution.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    comparator_config: comparator.json
+automation:
+  methods:
+  - method: agent
+    models:
+    - OpenAI GPT-6 family (Astra, predominant research contributor)
+    framework: Multi-agent ChatGPT research and Codex-assisted local proof extraction
+    tool_setup: AI-assisted mathematical development, Lean 4, Mathlib, Python, Lake Comparator and
+      pdfLaTeX.
+    prompting_notes: Select a narrow theorem, retain its operational hypotheses, give a proof and
+      audit it against the manuscript.
+    cost:
+      wall_time: not tracked
+      spend_usd: not tracked
+      hardware: local Windows workstation and remote model inference
+  spend_usd: not tracked
+  notes: Bo Zhou initiated and directed the broader research and coordinated the exploration.
+    Astra agents contributed substantially to formulation, derivations, examples, formalization,
+    literature searches and writing. The review is AI-led and machine-checked;
+    no independent full human proof review is claimed. Full historical model attribution is unavailable.
+fidelity:
+  divergences: Comparison is pair by pair for switches only. The probability model uses 0≤e≤1, common
+    support uses 0<e<1, and the separated experiment uses 0<e<1/2. The second moment starts from
+    zero displacement and either initial direction. Lean checks the algebraic Poisson sum and limits
+    for positive rates. The continuous-time coupling, bounded first moment, reversibility and interpretation
+    as a centered variance remain in the manuscript.
+review:
+  status: agent-reviewed
+  reviewers:
+  - Independent Astra AI agents on earlier drafts
+  - Codex on this extraction
+  notes: Earlier review addressed the underlying notes. The standalone extraction was locally checked
+    against the selected declarations. No human author verification or journal review is represented.
+alignment:
+  statements:
+  - source: Section 1, total mask weights
+    lean: ATGR15.normalization
+    module: Solution
+    status: proved
+  - source: Section 1, no empty mask
+    lean: ATGR15.noEmpty
+    module: Solution
+    status: proved
+  - source: Sections 2–3, probabilities of finite mark lists
+    lean: Rack.pair_records
+    module: Solution
+    status: proved
+  - source: Section 2, equality for every test of mask masses
+    lean: Rack.matched_histogram
+    module: Solution
+    status: proved
+  - source: Section 2, interior support
+    lean: Rack.same_support
+    module: Solution
+    status: proved
+  - source: Section 1, direction and mask update
+    lean: Rack.gear_update
+    module: Solution
+    status: proved
+  - source: Theorem 1, uncentered second-moment limit
+    lean: Rack.actual
+    module: Solution
+    status: proved
+  - source: Section 3, small-parameter limits
+    lean: Rack.separation
+    module: Solution
+    status: proved
+acknowledgements: Lean, Mathlib and the PalomarTemplate project. Upstream software retains its own
+  licences.

@@ -1,0 +1,21 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "ATGR15.normalization",
+    "ATGR15.noEmpty",
+    "Rack.pair_records",
+    "Rack.matched_histogram",
+    "Rack.same_support",
+    "Rack.gear_update",
+    "Rack.actual",
+    "Rack.separation"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

@@ -1,0 +1,8 @@
+{
+  "pairs": 10,
+  "masks_with_mass": 21,
+  "diffusion": [
+    "1/70",
+    "4/25"
+  ]
+}
